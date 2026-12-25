@@ -8,9 +8,9 @@ Plain HTML, CSS and JavaScript. No framework, no build step.
 2. In the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
 3. Run the workflow from the **Actions** tab, or push again.
 
-The workflow writes your real address into the WhatsApp preview tags. If you
-publish with "Deploy from a branch" instead, replace `https://YOUR-SITE` in
-`index.html` and `ar.html` yourself, or the preview picture will not show.
+The WhatsApp preview tags in the `<head>` of `index.html` and `ar.html` use the
+full address `https://longlive404.github.io/mohamedandsara`. If the site moves to
+another address, change it there, or the preview picture will not show.
 
 Share `/` for English and `/ar.html` for Arabic.
 
