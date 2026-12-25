@@ -22,6 +22,7 @@ Share `/` for English and `/ar.html` for Arabic.
 | Music and the second it starts from | `assets/audio/music.mp3`, `music` in `js/config.js` |
 | English wording | `index.html` |
 | Arabic wording | `ar.html` |
+| Guestbook form (messages arrive in Formspree) | `action` of the form in both pages |
 | Page title and WhatsApp preview text | `<head>` of both pages |
 | Picture of the couple | `assets/img/couple-600.webp` and `couple-950.webp` (same proportions, transparent background) |
 | WhatsApp picture | `assets/img/og-en.jpg`, `og-ar.jpg` (1200 x 630) |

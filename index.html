@@ -115,6 +115,19 @@
       <img class="garden garden-br" src="assets/img/garden-bottom-right.webp" width="454" height="620" loading="lazy" alt="">
     </div>
   </section>
+
+  <section class="guestbook lace" id="guestbook" data-inside>
+    <h2>Guestbook</h2>
+    <form class="wishes" action="https://formspree.io/f/mljnajqe" method="POST" data-wishes>
+      <input type="hidden" name="_subject" value="New wishes for Mohamed &amp; Sara">
+      <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="text" name="name" placeholder="Enter your name*" aria-label="Your name" autocomplete="name" maxlength="100" dir="auto" required>
+      <textarea name="message" placeholder="Enter your wishes*" aria-label="Your wishes" rows="5" maxlength="2000" dir="auto" required></textarea>
+      <p class="wishes-error" role="alert" data-wishes-error hidden>Your wishes didn’t send. Please check your connection and try again.</p>
+      <button class="button" type="submit" data-busy="Sending…">Send wishes</button>
+    </form>
+    <p class="wishes-thanks" tabindex="-1" data-wishes-thanks hidden>Thank you! Your wishes are on their way to us.</p>
+  </section>
 </main>
 
 <button id="music" type="button" aria-pressed="false" aria-label="Music" hidden>

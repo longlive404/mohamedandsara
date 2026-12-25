@@ -115,6 +115,19 @@
       <img class="garden garden-br" src="assets/img/garden-bottom-right.webp" width="454" height="620" loading="lazy" alt="">
     </div>
   </section>
+
+  <section class="guestbook lace" id="guestbook" data-inside>
+    <h2>دفتر التهاني</h2>
+    <form class="wishes" action="https://formspree.io/f/mljnajqe" method="POST" data-wishes>
+      <input type="hidden" name="_subject" value="تهنئة جديدة لمحمد وسارة">
+      <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="text" name="name" placeholder="اكتبوا اسمكم*" aria-label="الاسم" autocomplete="name" maxlength="100" dir="auto" required>
+      <textarea name="message" placeholder="اكتبوا تهنئتكم*" aria-label="التهنئة" rows="5" maxlength="2000" dir="auto" required></textarea>
+      <p class="wishes-error" role="alert" data-wishes-error hidden>لم تُرسل تهنئتكم. تحققوا من الاتصال وحاولوا مرة أخرى.</p>
+      <button class="button" type="submit" data-busy="جارٍ الإرسال…">أرسلوا التهنئة</button>
+    </form>
+    <p class="wishes-thanks" tabindex="-1" data-wishes-thanks hidden>شكرًا لكم! تهنئتكم في طريقها إلينا.</p>
+  </section>
 </main>
 
 <button id="music" type="button" aria-pressed="false" aria-label="الموسيقى" hidden>

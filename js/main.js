@@ -118,6 +118,36 @@
     frame.focus();
   });
 
+  /* ---------- Guestbook: sends without leaving the page ---------- */
+  const wishes = $("[data-wishes]");
+  wishes.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const button = wishes.querySelector("button");
+    if (button.disabled) return;
+    [wishes.elements.name, wishes.elements.message].forEach((f) => { f.value = f.value.trim(); });
+    if (!wishes.reportValidity()) return;            // only spaces were typed
+    const error = $("[data-wishes-error]");
+    const idle = button.textContent;
+    error.hidden = true;
+    button.disabled = true;
+    button.textContent = button.dataset.busy;
+    try {
+      const reply = await fetch(wishes.action, {
+        method: "POST", body: new FormData(wishes), headers: { Accept: "application/json" }
+      });
+      if (!reply.ok) throw new Error(`Formspree replied ${reply.status}`);
+      const thanks = $("[data-wishes-thanks]");
+      wishes.hidden = true;
+      thanks.hidden = false;
+      thanks.focus();
+    } catch {
+      error.hidden = false;
+      button.disabled = false;
+      button.textContent = idle;
+      button.focus();
+    }
+  });
+
   /* ---------- Language switch keeps the guest's place ---------- */
   $("[data-switch]").addEventListener("click", () => {
     if (!root.classList.contains("is-open")) return;
