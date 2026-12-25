@@ -19,6 +19,7 @@ Share `/` for English and `/ar.html` for Arabic.
 | What | Where |
 | --- | --- |
 | Names, date, time, venue, address, map link | `js/config.js` |
+| Music and the second it starts from | `assets/audio/music.mp3`, `music` in `js/config.js` |
 | English wording | `index.html` |
 | Arabic wording | `ar.html` |
 | Page title and WhatsApp preview text | `<head>` of both pages |

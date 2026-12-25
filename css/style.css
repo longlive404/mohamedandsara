@@ -246,3 +246,10 @@ html:lang(ar) .seal text { font-size: 40px; font-weight: 400; }
   .js .closing .garden { transform: none; }
   .is-opening :is(#envelope, #envelope-back, #envelope-flap) { opacity: 0; transition: opacity .25s !important; }
 }
+
+/* ---------- Music button ---------- */
+#music { position: fixed; z-index: 15; bottom: max(16px, env(safe-area-inset-bottom)); inset-inline-end: 16px; width: 48px; height: 48px; padding: 12px; border-radius: 50%; background: var(--petal); color: var(--berry); box-shadow: 0 0 0 2px var(--berry); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#music[hidden] { display: none; }
+#music svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#music circle { fill: currentColor; }
+#music[aria-pressed="true"] .off { display: none; }

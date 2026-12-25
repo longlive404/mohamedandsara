@@ -12,6 +12,10 @@ window.INVITATION = {
   mapsUrl:  "https://maps.app.goo.gl/BKRtPYfAC4PepY5f7", // "Get directions" button
   mapQuery: "30.0124909,31.2178204",                     // pin on the embedded map
 
+  // Put your song at this path. It plays from startAt (seconds) to the end, then
+  // repeats from startAt. Set file to "" for no music.
+  music: { file: "assets/audio/music.mp3", startAt: 28 },
+
   en: {
     names: ["Mohamed", "Sara"],
     initials: ["M", "S"],

@@ -123,8 +123,49 @@
     if (!root.classList.contains("is-open")) return;
     const here = [...document.querySelectorAll("main > section")]
       .filter((s) => s.getBoundingClientRect().top < innerHeight / 2).pop();
-    try { sessionStorage.setItem("continue", here ? here.id : "top"); } catch {}
+    try {
+      sessionStorage.setItem("continue", here ? here.id : "top");
+      if (song && wanted) sessionStorage.setItem("music", song.currentTime);
+    } catch {}
   });
+
+  /* ---------- Music: starts on the tap that opens the invitation ---------- */
+  const track = cfg.music;
+  const musicButton = $("#music");
+  let song, wanted = false;
+  if (track && track.file) {
+    song = new Audio();
+    song.preload = "metadata";
+    let from = track.startAt || 0;
+    try { from = Number(sessionStorage.getItem("music")) || from; } catch {}
+    song.src = `${track.file}#t=${from}`;
+    song.addEventListener("loadedmetadata", () => {
+      if (from < song.duration && song.currentTime < from) song.currentTime = from;
+    }, { once: true });
+    song.addEventListener("ended", () => {             // replay from the same second, not from 0
+      song.currentTime = track.startAt || 0;
+      if (wanted) song.play().catch(() => {});
+    });
+    song.addEventListener("error", () => { song = null; musicButton.hidden = true; });
+    const show = () => musicButton.setAttribute("aria-pressed", String(!song.paused));
+    song.addEventListener("play", show);
+    song.addEventListener("pause", show);
+    musicButton.addEventListener("click", () => {
+      wanted = song.paused;
+      wanted ? song.play().catch(() => {}) : song.pause();
+    });
+    document.addEventListener("visibilitychange", () => {  // quiet when the guest leaves the page
+      if (!song) return;
+      if (document.hidden) song.pause();
+      else if (wanted) song.play().catch(() => {});
+    });
+  }
+  function startMusic() {
+    if (!song) return;
+    wanted = true;
+    musicButton.hidden = false;
+    song.play().catch(() => { wanted = false; });          // browser refused: the button still works
+  }
 
   /* ---------- The envelope ---------- */
   const envelope = $("#envelope");
@@ -143,6 +184,12 @@
 
   if (root.classList.contains("is-open")) {          // arrived from the other language
     finish();
+    if (song) {
+      let playing;
+      try { playing = sessionStorage.getItem("music"); sessionStorage.removeItem("music"); } catch {}
+      musicButton.hidden = false;
+      if (playing) startMusic();
+    }
     const id = window.__continue;
     if (id && id !== "top") document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
     return;
@@ -153,6 +200,7 @@
   $("#open").addEventListener("click", async () => {
     if (root.classList.contains("is-opening")) return;
     root.classList.add("is-opening");
+    startMusic();
     if (!calm) {
       await wait(560);                               // flap is edge-on: pass it behind the heart
       root.classList.add("is-unfolded");
